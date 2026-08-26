@@ -76,11 +76,11 @@ EXPECTED_RECIPE = {
     "validation_size": 2000,
     "weight_decay": 0.0,
     "max_grad_norm": 1.0,
-    "seed": 42,
+    "seed": 666,
     "rank": 32,
     "update_proj_gap": 500,
     "scale": 4.0,
-    "oversampling": 10,
+    "oversampling": 32,
     "krylov_q": 2,
     "max_refine_iters": 500,
     "subspace_tol": 1e-2,
@@ -521,12 +521,12 @@ def _base_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lr-scheduler-type", default="linear")
     parser.add_argument("--weight-decay", type=float, default=0.0)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=666)
     parser.add_argument("--save-epochs", default="2,3")
     parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--update-proj-gap", type=int, default=500)
     parser.add_argument("--scale", type=float, default=4.0)
-    parser.add_argument("--oversampling", type=int, default=10)
+    parser.add_argument("--oversampling", type=int, default=32)
     parser.add_argument("--krylov-q", type=int, default=2)
     parser.add_argument("--max-refine-iters", type=int, default=500)
     parser.add_argument("--subspace-tol", type=float, default=1e-2)

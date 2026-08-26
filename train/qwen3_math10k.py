@@ -35,7 +35,7 @@ DATASET_REVISION = "cfdab7ff59b23ecaf407834c49fca062e332df37"
 DATASET_SPLIT = "train"
 MODEL_ID = "Qwen/Qwen3-4B-Base"
 MODEL_REVISION = "906bfd4b4dc7f14ee4320094d8b41684abff8539"
-REPRODUCTION_SEEDS = (1234, 1236, 1238)
+REPRODUCTION_SEEDS = (1234, 1236, 666)
 
 TARGET_ASSIGNMENTS = {
     "q_proj": ("q", "right"),
@@ -56,13 +56,13 @@ class RunConfig:
     dataset_name: str = DATASET_ID
     dataset_revision: str = DATASET_REVISION
     dataset_split: str = DATASET_SPLIT
-    output_dir: str = "~/loco-review-outputs/qwen3_math10k_loco_seed1234"
-    seed: int = 1234
+    output_dir: str = "~/loco-review-outputs/qwen3_math10k_loco_seed666"
+    seed: int = 666
     learning_rate: float = 2e-5
     rank: int = 32
     update_proj_gap: int = 200
     scale: float = 4.0
-    oversampling: int = 10
+    oversampling: int = 32
     krylov_q: int = 2
     max_refine_iters: int = 500
     subspace_tol: float = 1e-2
@@ -382,7 +382,7 @@ def validate_reproduction_config(config: RunConfig) -> None:
         "rank": 32,
         "update_proj_gap": 200,
         "scale": 4.0,
-        "oversampling": 10,
+        "oversampling": 32,
         "krylov_q": 2,
         "max_refine_iters": 500,
         "subspace_tol": 1e-2,

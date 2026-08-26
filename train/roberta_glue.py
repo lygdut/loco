@@ -60,7 +60,7 @@ TASK_HPARAMETERS = {
 
 FIXED_HPARAMETERS = {
     "precision": "fp32",
-    "seed": 1234,
+    "seed": 666,
     "grouping": GROUPING_NAME,
     "max_length": 512,
     "padding": "dynamic",
