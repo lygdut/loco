@@ -38,11 +38,11 @@ Do not add the token to a configuration file or commit a local `.env` file.
 
 ## Reserved-memory reproduction
 
-Both benchmarks must start in a fresh Python process. They synchronize the
-measured CUDA device(s), reset PyTorch caching-allocator peak counters after
-model/data/optimizer setup, execute complete training steps, synchronize again,
-and report exact byte counts together with MiB/GiB conversions. The primary
-quantity is `torch.cuda.max_memory_reserved`.
+Both benchmarks use seed 666 and must start in a fresh Python process. They
+synchronize the measured CUDA device(s), reset PyTorch caching-allocator peak
+counters after model/data/optimizer setup, execute complete training steps,
+synchronize again, and report exact byte counts together with MiB/GiB
+conversions. The primary quantity is `torch.cuda.max_memory_reserved`.
 
 ### RoBERTa-base on MNLI
 
@@ -108,29 +108,30 @@ CUDA_VISIBLE_DEVICES=0 bash scripts/train_roberta_glue.sh mnli \
 ```
 
 Valid tasks are `cola`, `mnli`, `mrpc`, `qnli`, `qqp`, `rte`, `sst2`, and
-`stsb`. Every configuration enforces `functional_4`, rank 4, scale 4,
-oversampling 5, projector refresh interval 500, maximum length 512, and 30
-epochs. Task-specific batch sizes and learning rates match Appendix A.1. These
-runs save metrics and resolved configuration only; `save_weights` is fixed to
-`false` to keep the artifact small.
+`stsb`. Every configuration uses seed 666 and enforces `functional_4`, rank 4,
+scale 4, oversampling 5, projector refresh interval 500, maximum length 512,
+and 30 epochs. Task-specific batch sizes and learning rates match Appendix A.1.
+These runs save metrics and resolved configuration only; `save_weights` is
+fixed to `false` to keep the artifact small.
 
 ### Qwen3-4B-Base on Math10K
 
-Use one visible GPU and one of the three fixed seeds:
+Use one visible GPU. The default seed is 666; seeds 1234 and 1236 remain
+available for the other fixed reproduction runs:
 
 ```bash
+CUDA_VISIBLE_DEVICES=0 bash scripts/train_qwen3.sh       # seed 666
 CUDA_VISIBLE_DEVICES=0 bash scripts/train_qwen3.sh 1234
 CUDA_VISIBLE_DEVICES=0 bash scripts/train_qwen3.sh 1236
-CUDA_VISIBLE_DEVICES=0 bash scripts/train_qwen3.sh 1238
 ```
 
 The script trains Qwen3-4B-Base, selects `checkpoint-best` by validation loss,
 then evaluates GSM8K, AQuA, SVAMP, and MAWPS. The configuration uses five LoCo
 projector groups (`q`, `kv`, `o`, `up_gate`, and `down`) over 252 matrices,
-rank 32, scale 4, global batch size 16, and BF16. Training and evaluation data
-are checksum/revision pinned. Resumable evaluation records a SHA256 fingerprint
-of every checkpoint file and refuses to mix predictions from a different
-checkpoint or generation protocol.
+rank 32, scale 4, oversampling 32, global batch size 16, and BF16. Training and
+evaluation data are checksum/revision pinned. Resumable evaluation records a
+SHA256 fingerprint of every checkpoint file and refuses to mix predictions
+from a different checkpoint or generation protocol.
 
 For exact compatibility with the historical evaluation order, the four
 processed test files come from a fixed commit of the public, third-party
@@ -150,11 +151,12 @@ Expose exactly two GPUs and run one process:
 CUDA_VISIBLE_DEVICES=0,1 bash scripts/train_llama3.sh
 ```
 
-The fixed recipe uses Commonsense170K, BF16, cutoff length 512, micro-batch size
-1, gradient accumulation 8 (effective batch size 8), three epochs, 3% linear
-warmup followed by linear decay to zero, and gradient clipping at 1.0. LoCo uses
-rank 32, scale 4, oversampling 10, Krylov `q=2`, and a projector refresh interval
-of 500. Model-only snapshots are saved after epochs 2 and 3 under
+The fixed recipe uses seed 666, Commonsense170K, BF16, cutoff length 512,
+micro-batch size 1, gradient accumulation 8 (effective batch size 8), three
+epochs, 3% linear warmup followed by linear decay to zero, and gradient
+clipping at 1.0. LoCo uses rank 32, scale 4, oversampling 32, Krylov `q=2`, and
+a projector refresh interval of 500. Model-only snapshots are saved after
+epochs 2 and 3 under
 `~/loco-review-outputs/llama3_commonsense170k`.
 
 Evaluate the epoch-3 snapshot on all eight commonsense tasks with:

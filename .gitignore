@@ -1,0 +1,53 @@
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*token*
+*secret*
+*.pem
+
+# Downloaded datasets, model weights, and caches
+data/
+datasets/
+weights/
+checkpoints/
+models/
+cache/
+.cache/
+huggingface_cache/
+wandb/
+mlruns/
+
+# Training and evaluation products
+outputs/
+results/
+logs/
+runs/
+*.log
+*.csv
+*.jsonl
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Large archives and documents are intentionally outside this repository
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.pdf
