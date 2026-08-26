@@ -53,7 +53,7 @@ PROTOCOL = {
     "krylov_q": 2,
     "max_refine_iters": 500,
     "subspace_tol": 1e-2,
-    "seed": 1234,
+    "seed": 666,
     "grouping": GROUPING_NAME,
 }
 
