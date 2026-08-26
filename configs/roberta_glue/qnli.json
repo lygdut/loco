@@ -5,7 +5,7 @@
   "dataset_name": "nyu-mll/glue",
   "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
   "precision": "fp32",
-  "seed": 1234,
+  "seed": 666,
   "grouping": "functional_4",
   "max_length": 512,
   "padding": "dynamic",
