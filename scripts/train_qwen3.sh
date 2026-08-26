@@ -3,13 +3,13 @@ set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 PYTHON_BIN=${PYTHON_BIN:-python}
-SEED=${1:-1234}
+SEED=${1:-666}
 EVAL_DATASETS=${EVAL_DATASETS:-gsm8k,AQuA,SVAMP,mawps}
 
 case "$SEED" in
-    1234|1236|1238) ;;
+    1234|1236|666) ;;
     *)
-        echo "Seed must be one of: 1234, 1236, 1238" >&2
+        echo "Seed must be one of: 1234, 1236, 666" >&2
         exit 2
         ;;
 esac
