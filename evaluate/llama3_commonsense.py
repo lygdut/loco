@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Evaluate a full LoCo Llama3 checkpoint on eight commonsense tasks.
 
-All evaluation data are loaded online from revision-pinned Hugging Face dataset
-repositories. No dataset examples, model weights, adapters, or plotting code
-are bundled with this artifact.
+Evaluation data come from revision-pinned Hugging Face datasets.
 """
 
 from __future__ import annotations

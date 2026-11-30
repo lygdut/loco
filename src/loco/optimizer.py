@@ -1,9 +1,4 @@
-"""LoCo optimizer used by the review artifact.
-
-The implementation keeps only the shared low-rank projector and AdamW update
-needed by the released experiments. Every projected parameter group must be
-described explicitly; there are no model-name or tensor-shape allowlists.
-"""
+"""LoCo AdamW with shared low-rank projectors."""
 
 from __future__ import annotations
 

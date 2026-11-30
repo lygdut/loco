@@ -18,7 +18,6 @@ export USE_TF=0
 export TRANSFORMERS_NO_TF=1
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 
-# A new shell invocation starts a fresh Python process and fresh CUDA context.
 exec "${PYTHON_BIN}" -u "${REPO_ROOT}/memory/llama3_commonsense170k.py" \
     --config "${REPO_ROOT}/configs/llama3_commonsense170k.json" \
     "$@"

@@ -167,8 +167,7 @@ def load_model_and_tokenizer(args: argparse.Namespace):
         cache_dir=cache_dir,
         token=token,
     )
-    # This is the padding convention used by the original experiment. Padding
-    # positions are masked in both attention_mask and labels.
+    # Match the experiment: left-pad with ID 0 and mask padding in attention and labels.
     tokenizer.pad_token_id = 0
     tokenizer.padding_side = "left"
 
@@ -408,7 +407,6 @@ def build_layer_blocks_20_groups(
 
 
 def build_loco_optimizer(model: nn.Module, args: argparse.Namespace | SimpleNamespace):
-    # Imported from the small public package, not from either development tree.
     from loco import LoCoAdamW
 
     parameter_groups, manifest = build_layer_blocks_20_groups(model, args)
@@ -434,8 +432,6 @@ def build_loco_optimizer(model: nn.Module, args: argparse.Namespace | SimpleName
 
 
 class LoCoTrainer(Trainer):
-    """Trainer hook that installs the sole optimizer exposed by this repository."""
-
     def create_optimizer_and_scheduler(self, num_training_steps: int) -> None:
         if self.optimizer is None:
             self.optimizer = build_loco_optimizer(self.model, self.args)
@@ -600,7 +596,6 @@ def run_training(args: argparse.Namespace) -> None:
         warmup_ratio=args.warmup_ratio,
         lr_scheduler_type=args.lr_scheduler_type,
         weight_decay=args.weight_decay,
-        # Trainer applies this clipping after backward and before LoCoAdamW.step().
         max_grad_norm=args.max_grad_norm,
         bf16=True,
         fp16=False,

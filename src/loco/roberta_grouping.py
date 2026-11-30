@@ -115,12 +115,7 @@ def build_loco_param_groups(
     scale: float,
     seed: int,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Build the sole supported ``functional_4`` LoCo parameter grouping.
-
-    Each projected group declares both ``projector_group`` and
-    ``proj_direction`` explicitly; the optimizer therefore never falls back to
-    shape-based projector selection.
-    """
+    """Build the four functional projector groups and set their projection directions."""
     if rank <= 0:
         raise ValueError("rank must be positive")
     if scale <= 0:
